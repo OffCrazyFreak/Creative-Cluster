@@ -170,9 +170,10 @@ Notes:
 
 ### Review
 
-- Give every PR one Sonnet `reviewer` before opening it.
-- Run coderabbit CLI only on big changes in codebase (1000+ changed lines, 20+ files, or auth, security, personal data or migrations), in parallel to the sonnet reviewer.
-- For a release into `main`, run one sonnet high `reviewer` per app area plus CodeRabbit (automatic or CLI), and wait for all of them.
+- Choose the reviewer by the session running the task. In Codex, including Astra, use GPT-6.2 Sol (`gpt-6.2-sol`) at medium effort. In Claude, including Opus and Sonnet, use Sonnet at high effort. Apply this to PRs, release reviews and rechecks.
+- Give every PR one `reviewer` before opening it.
+- Run coderabbit CLI only on big changes in codebase (1000+ changed lines, 20+ files, or auth, security, personal data or migrations), in parallel to the reviewer.
+- For a release into `main`, run one `reviewer` per app area plus CodeRabbit (automatic or CLI), and wait for all of them.
 
 ### Merging
 
@@ -182,8 +183,8 @@ Notes:
 
 ### Models
 
-- Run the orchestrator and `coder` on Opus medium, `reviewer` and `researcher` on Sonnet high, and `search` on Sonnet medium.
-- In Codex, use the default model at medium effort for every role.
+- In Claude, run the orchestrator and `coder` on Opus medium, `reviewer` and `researcher` on Sonnet high, and `search` on Sonnet medium.
+- In Codex, use the default model at medium effort for roles other than review. Follow the Review section for reviewers.
 - Keep Fast Mode off for every agent.
 
 ### Delegating
