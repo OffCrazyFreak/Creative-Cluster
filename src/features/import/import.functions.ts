@@ -9,15 +9,15 @@ import { listImportedWithoutPrecisePin } from "./import-run.server";
 
 export const previewImportFile = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(importFileInputSchema)
+  .validator(importFileInputSchema)
   .handler(({ data }) => previewStagingFile(data.json));
 
 export const runImportFile = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(importFileInputSchema)
+  .validator(importFileInputSchema)
   .handler(({ data }) => runStagingFile(data.json));
 
 export const listUnpinnedImports = createServerFn({ method: "GET" })
   .middleware([adminGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(() => listImportedWithoutPrecisePin());

@@ -15,28 +15,28 @@ import { tagViewer } from "./tag-viewer.server";
 
 export const listTags = createServerFn({ method: "GET" })
   .middleware([publicGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(async ({ context }) =>
     listPickerTags(await tagViewer(context.session)),
   );
 
 export const getTagsOfEntry = createServerFn({ method: "GET" })
   .middleware([publicGuard])
-  .inputValidator(entryTagsInput)
+  .validator(entryTagsInput)
   .handler(async ({ data, context }) =>
     getEntryTags(data.entryId, await tagViewer(context.session)),
   );
 
 export const suggestNewTag = createServerFn({ method: "POST" })
   .middleware([memberGuard])
-  .inputValidator(suggestTagInput)
+  .validator(suggestTagInput)
   .handler(({ data, context }) =>
     suggestTag({ userId: context.user.id, ...data }),
   );
 
 export const saveTagsOfEntry = createServerFn({ method: "POST" })
   .middleware([memberGuard])
-  .inputValidator(saveEntryTagsInput)
+  .validator(saveEntryTagsInput)
   .handler(({ data, context }) =>
     saveEntryTags({
       ...data,

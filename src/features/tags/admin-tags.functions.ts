@@ -15,26 +15,26 @@ import { updateTag } from "./update-tag.server";
 
 export const listTagsForAdmin = createServerFn({ method: "GET" })
   .middleware([adminGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(() => listAdminTags());
 
 export const updateTagAsAdmin = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(updateTagInput)
+  .validator(updateTagInput)
   .handler(({ data, context }) =>
     updateTag({ ...data, adminId: context.user.id }),
   );
 
 export const decideTagSuggestion = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(decideSuggestionInput)
+  .validator(decideSuggestionInput)
   .handler(({ data, context }) =>
     decideSuggestion({ ...data, adminId: context.user.id }),
   );
 
 export const mergeTagsAsAdmin = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(mergeTagsInput)
+  .validator(mergeTagsInput)
   .handler(({ data, context }) =>
     mergeTags({ ...data, adminId: context.user.id }),
   );

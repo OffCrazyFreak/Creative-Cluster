@@ -15,17 +15,17 @@ import { getChangeDetail, revertChange } from "./revert-change.server";
 
 export const listChangesFn = createServerFn({ method: "GET" })
   .middleware([adminGuard])
-  .inputValidator(changesListSchema)
+  .validator(changesListSchema)
   .handler(({ data }) => listChanges(data));
 
 export const getChangeDetailFn = createServerFn({ method: "GET" })
   .middleware([adminGuard])
-  .inputValidator(changeIdSchema)
+  .validator(changeIdSchema)
   .handler(({ data }) => getChangeDetail(data.id));
 
 export const revertChangeFn = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(revertChangeSchema)
+  .validator(revertChangeSchema)
   .handler(async ({ data, context }): Promise<RevertResult> => {
     const result = await revertChange(data.id, data.reason, context.user.id);
     // Only a real revert queued mail.

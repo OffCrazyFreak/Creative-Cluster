@@ -8,10 +8,10 @@ import { replaceSavedInput } from "./saved-schemas";
 
 export const getSavedEntries = createServerFn({ method: "GET" })
   .middleware([memberGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(({ context }) => listSavedEntries(context.user.id));
 
 export const replaceSavedEntries = createServerFn({ method: "POST" })
   .middleware([memberGuard])
-  .inputValidator(replaceSavedInput)
+  .validator(replaceSavedInput)
   .handler(({ data, context }) => replaceSavedList(context.user.id, data.keys));

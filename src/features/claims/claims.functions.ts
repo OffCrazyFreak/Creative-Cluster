@@ -12,7 +12,7 @@ import {
 
 export const getRemovalInvite = createServerFn({ method: "GET" })
   .middleware([publicGuard])
-  .inputValidator(claimTokenSchema)
+  .validator(claimTokenSchema)
   .handler(async ({ data }) => {
     await enforceLimits([
       { key: `claim-view:${clientIp()}`, max: 60, windowSeconds: 3600 },
@@ -22,7 +22,7 @@ export const getRemovalInvite = createServerFn({ method: "GET" })
 
 export const removeImportedListing = createServerFn({ method: "POST" })
   .middleware([publicGuard])
-  .inputValidator(claimTokenSchema)
+  .validator(claimTokenSchema)
   .handler(async ({ data }) => {
     await enforceLimits([
       { key: `claim-remove:${clientIp()}`, max: 20, windowSeconds: 3600 },

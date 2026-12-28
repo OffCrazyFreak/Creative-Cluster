@@ -7,5 +7,5 @@ import { sendContactMessage } from "./contact.server";
 
 export const sendContactMessageFn = createServerFn({ method: "POST" })
   .middleware([publicGuard])
-  .inputValidator(contactSchema)
+  .validator(contactSchema)
   .handler(({ data }) => sendContactMessage(data));

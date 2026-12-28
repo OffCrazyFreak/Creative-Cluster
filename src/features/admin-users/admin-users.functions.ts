@@ -20,17 +20,17 @@ import {
 
 export const listAdminUsers = createServerFn({ method: "GET" })
   .middleware([adminGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(() => listUsers());
 
 export const inviteAdminUser = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(inviteUserSchema)
+  .validator(inviteUserSchema)
   .handler(({ data, context }) => inviteUser(data, context.user.id));
 
 export const setAdminUserRole = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(setRoleSchema)
+  .validator(setRoleSchema)
   .handler(({ data, context }) =>
     // Ban and remove on yourself are refused by better-auth; a role change is not.
     data.userId === context.user.id
@@ -40,15 +40,15 @@ export const setAdminUserRole = createServerFn({ method: "POST" })
 
 export const banAdminUser = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(banUserSchema)
+  .validator(banUserSchema)
   .handler(({ data }) => banUser(data.userId, data.reason));
 
 export const unbanAdminUser = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(userIdSchema)
+  .validator(userIdSchema)
   .handler(({ data }) => unbanUser(data.userId));
 
 export const removeAdminUser = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(userIdSchema)
+  .validator(userIdSchema)
   .handler(({ data }) => removeUser(data.userId));

@@ -9,7 +9,7 @@ import { readIpGuess } from "./ip-guess.server";
 // Called after hydration, never in a loader, so cached HTML never carries one visitor's guess.
 export const ipGuessFn = createServerFn({ method: "GET" })
   .middleware([publicGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(() => {
     setResponseHeader("Cache-Control", "private, no-store");
     return readIpGuess();

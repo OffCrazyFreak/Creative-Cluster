@@ -11,7 +11,7 @@ import { saveOwnListing } from "./save-own-listing.server";
 
 export const getMyListing = createServerFn({ method: "GET" })
   .middleware([memberGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(
     async ({ context }) =>
       (await findOwnListing(context.user.id)) as OwnListingWire | null,
@@ -19,12 +19,12 @@ export const getMyListing = createServerFn({ method: "GET" })
 
 export const saveMyListing = createServerFn({ method: "POST" })
   .middleware([memberGuard])
-  .inputValidator(saveListingInput)
+  .validator(saveListingInput)
   .handler(({ data, context }) =>
     saveOwnListing({ ...data, userId: context.user.id }),
   );
 
 export const getMySummary = createServerFn({ method: "GET" })
   .middleware([memberGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(({ context }) => findOwnSummary(context.user.id));

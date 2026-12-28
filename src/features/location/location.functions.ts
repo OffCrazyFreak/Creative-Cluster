@@ -18,20 +18,20 @@ import {
 
 export const suggestAddressFn = createServerFn({ method: "POST" })
   .middleware([publicGuard])
-  .inputValidator(suggestInputSchema)
+  .validator(suggestInputSchema)
   .handler(({ data }) => suggestAddresses(clientIp(), data));
 
 export const searchAddressFn = createServerFn({ method: "POST" })
   .middleware([publicGuard])
-  .inputValidator(searchInputSchema)
+  .validator(searchInputSchema)
   .handler(({ data }) => searchAddresses(clientIp(), data));
 
 export const reverseGeocodeFn = createServerFn({ method: "POST" })
   .middleware([publicGuard])
-  .inputValidator(reverseInputSchema)
+  .validator(reverseInputSchema)
   .handler(({ data }) => reversePoint(clientIp(), data.lat, data.lng));
 
 export const dguAttributionFn = createServerFn({ method: "GET" })
   .middleware([publicGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(() => dguImportInfo());
