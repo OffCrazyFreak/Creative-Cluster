@@ -18,7 +18,7 @@ import { updateOpportunity } from "./update-opportunity.server";
 
 export const getMyOpportunities = createServerFn({ method: "GET" })
   .middleware([memberGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(
     async ({ context }) =>
       (await listOwnOpportunities(
@@ -28,28 +28,28 @@ export const getMyOpportunities = createServerFn({ method: "GET" })
 
 export const createMyOpportunity = createServerFn({ method: "POST" })
   .middleware([memberGuard])
-  .inputValidator(createOpportunityInput)
+  .validator(createOpportunityInput)
   .handler(({ data, context }) =>
     createOpportunity({ ...data, userId: context.user.id }),
   );
 
 export const updateMyOpportunity = createServerFn({ method: "POST" })
   .middleware([memberGuard])
-  .inputValidator(updateOpportunityInput)
+  .validator(updateOpportunityInput)
   .handler(({ data, context }) =>
     updateOpportunity({ ...data, userId: context.user.id }),
   );
 
 export const renewMyOpportunity = createServerFn({ method: "POST" })
   .middleware([memberGuard])
-  .inputValidator(renewOpportunityInput)
+  .validator(renewOpportunityInput)
   .handler(({ data, context }) =>
     renewOpportunity({ ...data, userId: context.user.id }),
   );
 
 export const fillMyOpportunity = createServerFn({ method: "POST" })
   .middleware([memberGuard])
-  .inputValidator(opportunityIdInput)
+  .validator(opportunityIdInput)
   .handler(({ data, context }) =>
     markOpportunityFilled(data.id, context.user.id),
   );

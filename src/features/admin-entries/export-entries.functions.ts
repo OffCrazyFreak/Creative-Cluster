@@ -8,7 +8,7 @@ import { exportEntries } from "./export-entries.server";
 
 export const exportEntriesCsv = createServerFn({ method: "GET" })
   .middleware([adminGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(async ({ context }) => {
     // Bulk contact data must never sit in a browser or CDN cache.
     setResponseHeader("Cache-Control", "no-store");

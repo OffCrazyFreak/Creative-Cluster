@@ -14,7 +14,7 @@ import { findEntryForPage } from "./public-entry.server";
 
 export const getEntryPage = createServerFn({ method: "GET" })
   .middleware([publicGuard])
-  .inputValidator(slugInputSchema)
+  .validator(slugInputSchema)
   .handler(async ({ data, context }) => {
     const result = await findEntryForPage(
       data.slug,
@@ -26,7 +26,7 @@ export const getEntryPage = createServerFn({ method: "GET" })
 
 export const trackEntryView = createServerFn({ method: "POST" })
   .middleware([publicGuard])
-  .inputValidator(slugInputSchema)
+  .validator(slugInputSchema)
   .handler(async ({ data, context }) => {
     await recordEntryView(data.slug, {
       userAgent: getRequestHeader("user-agent"),

@@ -8,7 +8,7 @@ import { findCollaborationView } from "./collaboration-view.server";
 
 export const getCollaborationCards = createServerFn({ method: "GET" })
   .middleware([publicGuard])
-  .inputValidator(collaborationInput)
+  .validator(collaborationInput)
   .handler(({ data, context }) =>
     findCollaborationView(db, data.entryId, context.session?.user.id ?? null),
   );

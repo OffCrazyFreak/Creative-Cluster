@@ -7,7 +7,7 @@ import { storeImage } from "./images.server";
 
 export const uploadImage = createServerFn({ method: "POST" })
   .middleware([memberGuard])
-  .inputValidator(uploadImageInput)
+  .validator(uploadImageInput)
   .handler(({ data, context }) =>
     storeImage({ userId: context.user.id, ...data }),
   );

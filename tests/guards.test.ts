@@ -45,7 +45,7 @@ describe("server function guards", () => {
     expect(rules).toEqual([
       "outside a *.functions.ts file",
       "first call must be .middleware([<guard>, ...])",
-      "missing .inputValidator(...) before .handler(...)",
+      "missing .validator(...) before .handler(...)",
       "server route not in the allowlist",
     ]);
   });

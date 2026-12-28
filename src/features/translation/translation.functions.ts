@@ -12,7 +12,7 @@ import { loadEntryTranslation } from "./translation-view.server";
 
 export const getEntryTranslation = createServerFn({ method: "GET" })
   .middleware([publicGuard])
-  .inputValidator(translationViewInputSchema)
+  .validator(translationViewInputSchema)
   .handler(({ data, context }) =>
     loadEntryTranslation(
       data.entryId,
@@ -23,7 +23,7 @@ export const getEntryTranslation = createServerFn({ method: "GET" })
 
 export const saveEntryTranslation = createServerFn({ method: "POST" })
   .middleware([memberGuard])
-  .inputValidator(saveTranslationInputSchema)
+  .validator(saveTranslationInputSchema)
   .handler(async ({ data, context }) => {
     const { enqueued } = await saveOwnerTranslation(context.user.id, data);
     if (enqueued) await triggerDrain();

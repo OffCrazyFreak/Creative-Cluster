@@ -15,12 +15,12 @@ import { reportOpportunity } from "./report-opportunity.server";
 
 export const getPublicOpportunities = createServerFn({ method: "GET" })
   .middleware([publicGuard])
-  .inputValidator(publicOpportunitiesInput)
+  .validator(publicOpportunitiesInput)
   .handler(({ data }) => listPublicOpportunities(data));
 
 export const getOpportunityPage = createServerFn({ method: "GET" })
   .middleware([publicGuard])
-  .inputValidator(opportunityPageInput)
+  .validator(opportunityPageInput)
   .handler(async ({ data }) => {
     const result = await findOpportunityForPage(data.id, data.locale);
     // The router only answers 200, 404 or 500; the route middleware turns this marker into a 410.
@@ -30,5 +30,5 @@ export const getOpportunityPage = createServerFn({ method: "GET" })
 
 export const reportOpportunityFn = createServerFn({ method: "POST" })
   .middleware([publicGuard])
-  .inputValidator(reportOpportunityInput)
+  .validator(reportOpportunityInput)
   .handler(({ data }) => reportOpportunity(data));

@@ -22,12 +22,12 @@ import {
 
 export const listReviewItemsFn = createServerFn({ method: "GET" })
   .middleware([adminGuard])
-  .inputValidator(reviewListSchema)
+  .validator(reviewListSchema)
   .handler(({ data }) => listReviewItems(data));
 
 export const decideReviewItemsFn = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(decideReviewSchema)
+  .validator(decideReviewSchema)
   .handler(async ({ data, context }) => {
     const results = await decideReviewItems(data, context.user.id);
     runInBackground(triggerDrain());
@@ -36,7 +36,7 @@ export const decideReviewItemsFn = createServerFn({ method: "POST" })
 
 export const reportEntryFn = createServerFn({ method: "POST" })
   .middleware([publicGuard])
-  .inputValidator(reportSchema)
+  .validator(reportSchema)
   .handler(async ({ data }): Promise<ReportResult> => {
     // A filled honeypot gets the same answer as a real report.
     if (data.fax !== "") return { status: "sent" };

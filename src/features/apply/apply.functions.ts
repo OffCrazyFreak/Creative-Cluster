@@ -30,7 +30,7 @@ import {
 
 export const submitApplicationFn = createServerFn({ method: "POST" })
   .middleware([publicGuard])
-  .inputValidator(submitApplicationSchema)
+  .validator(submitApplicationSchema)
   .handler(async ({ data }): Promise<SubmitApplicationResult> => {
     // Bots get a plain "try again", never a fake success, so a wrongly flagged human is not left waiting for a mail.
     if (data.referenceCode !== "" || checkFormToken(data.formToken) !== "ok")
@@ -64,7 +64,7 @@ export const submitApplicationFn = createServerFn({ method: "POST" })
 
 export const findSimilarEntriesFn = createServerFn({ method: "GET" })
   .middleware([publicGuard])
-  .inputValidator(similarNameSchema)
+  .validator(similarNameSchema)
   .handler(async ({ data }) => {
     await enforceLimits([
       { key: `apply-similar:${clientIp()}`, max: 240, windowSeconds: 3600 },
@@ -74,7 +74,7 @@ export const findSimilarEntriesFn = createServerFn({ method: "GET" })
 
 export const getApplicationVerification = createServerFn({ method: "GET" })
   .middleware([publicGuard])
-  .inputValidator(applicationTokenSchema)
+  .validator(applicationTokenSchema)
   .handler(async ({ data }) => {
     await enforceLimits([
       { key: `apply-verify-view:${clientIp()}`, max: 60, windowSeconds: 3600 },
@@ -84,7 +84,7 @@ export const getApplicationVerification = createServerFn({ method: "GET" })
 
 export const confirmApplicationEmail = createServerFn({ method: "POST" })
   .middleware([publicGuard])
-  .inputValidator(applicationTokenSchema)
+  .validator(applicationTokenSchema)
   .handler(async ({ data }) => {
     await enforceLimits([
       { key: `apply-verify:${clientIp()}`, max: 20, windowSeconds: 3600 },
@@ -96,7 +96,7 @@ export const confirmApplicationEmail = createServerFn({ method: "POST" })
 
 export const getRejectedApplication = createServerFn({ method: "GET" })
   .middleware([publicGuard])
-  .inputValidator(applicationTokenSchema)
+  .validator(applicationTokenSchema)
   .handler(async ({ data }) => {
     await enforceLimits([
       { key: `apply-edit-view:${clientIp()}`, max: 60, windowSeconds: 3600 },
@@ -106,5 +106,5 @@ export const getRejectedApplication = createServerFn({ method: "GET" })
 
 export const getApplyFormTokenFn = createServerFn({ method: "GET" })
   .middleware([publicGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(() => issueFormToken());

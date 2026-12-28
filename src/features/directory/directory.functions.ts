@@ -12,15 +12,15 @@ import { getMapDirectory } from "./map-directory.server";
 
 export const getPublishedDirectory = createServerFn({ method: "GET" })
   .middleware([publicGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(() => getMapDirectory());
 
 export const getDirectoryList = createServerFn({ method: "GET" })
   .middleware([publicGuard])
-  .inputValidator(listInputSchema)
+  .validator(listInputSchema)
   .handler(({ data }) => listPublicEntries(data));
 
 export const getDirectoryFacets = createServerFn({ method: "GET" })
   .middleware([publicGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(() => listDirectoryFacets());

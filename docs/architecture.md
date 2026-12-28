@@ -29,7 +29,7 @@ Every server function is a direct `createServerFn(...)` call in a `*.functions.t
 - `memberGuard`: requires a session and a user who is not blocked.
 - `adminGuard`: like `memberGuard`, and the role must be `admin`.
 
-The next call is `.inputValidator(zodSchema)`, then a thin `.handler` that calls a service in a `*.server.ts` file. `tests/guards.test.ts` parses every file in `src/` with the TypeScript compiler API and fails if a server function is unguarded, unvalidated, outside a `*.functions.ts` file, or if a raw server route is not on its allowlist (auth, Resend webhook, image route, sitemap, robots, healthz, the public map JSON, security.txt). Wrapping `createServerFn` in a helper breaks the Start compiler, so the rule is enforced rather than abstracted.
+The next call is `.validator(zodSchema)`, then a thin `.handler` that calls a service in a `*.server.ts` file. `tests/guards.test.ts` parses every file in `src/` with the TypeScript compiler API and fails if a server function is unguarded, unvalidated, outside a `*.functions.ts` file, or if a raw server route is not on its allowlist (auth, Resend webhook, image route, sitemap, robots, healthz, the public map JSON, security.txt). Wrapping `createServerFn` in a helper breaks the Start compiler, so the rule is enforced rather than abstracted.
 
 Ownership is not a guard. Services check it in the same SQL statement (`where id = $1 and owner_user_id = $2`), and "missing" and "not yours" both throw `NotFoundError`. `src/start.ts` registers CSRF protection for server functions and the Sentry middleware. The `/admin` and `/account` layout routes redirect in `beforeLoad`, but that is convenience: the guards are the security boundary.
 

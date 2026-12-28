@@ -49,57 +49,57 @@ async function attempt(action: () => Promise<unknown>) {
 
 export const getAdminEntryFn = createServerFn({ method: "GET" })
   .middleware([adminGuard])
-  .inputValidator(entryIdSchema)
+  .validator(entryIdSchema)
   .handler(({ data }) => getAdminEntry(data.id));
 
 export const suspendEntryFn = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(suspendSchema)
+  .validator(suspendSchema)
   .handler(({ data, context }) =>
     attempt(() => suspendEntry(data.id, data.reason, context.user.id)),
   );
 
 export const reinstateEntryFn = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(entryIdSchema)
+  .validator(entryIdSchema)
   .handler(({ data, context }) =>
     attempt(() => reinstateEntry(data.id, context.user.id)),
   );
 
 export const archiveEntryAdminFn = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(entryIdSchema)
+  .validator(entryIdSchema)
   .handler(({ data, context }) =>
     attempt(() => archiveEntryAsAdmin(data.id, context.user.id)),
   );
 
 export const restoreEntryAdminFn = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(entryIdSchema)
+  .validator(entryIdSchema)
   .handler(({ data, context }) =>
     attempt(() => restoreEntryAsAdmin(data.id, context.user.id)),
   );
 
 export const setTrustedFn = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(trustedSchema)
+  .validator(trustedSchema)
   .handler(({ data, context }) =>
     attempt(() => setEntryTrusted(data.id, data.trusted, context.user.id)),
   );
 
 export const getOwnListingStatusFn = createServerFn({ method: "GET" })
   .middleware([memberGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(({ context }) => getOwnListingStatus(context.user.id));
 
 export const archiveOwnListingFn = createServerFn({ method: "POST" })
   .middleware([memberGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(({ context }) => attempt(() => archiveOwnListing(context.user.id)));
 
 export const unarchiveOwnListingFn = createServerFn({ method: "POST" })
   .middleware([memberGuard])
-  .inputValidator(unarchiveSchema)
+  .validator(unarchiveSchema)
   .handler(async ({ data, context }) => {
     try {
       return await unarchiveOwnListing(context.user.id, data.consent);
@@ -112,18 +112,18 @@ export const unarchiveOwnListingFn = createServerFn({ method: "POST" })
 
 export const withdrawConsentFn = createServerFn({ method: "POST" })
   .middleware([memberGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(({ context }) => attempt(() => withdrawOwnConsent(context.user.id)));
 
 export const confirmOwnListingFn = createServerFn({ method: "POST" })
   .middleware([memberGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(({ context }) => attempt(() => confirmOwnListing(context.user.id)));
 
 // JSON travels as text so the browser can offer it as a file without a second endpoint.
 export const exportMyDataFn = createServerFn({ method: "POST" })
   .middleware([memberGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(async ({ context }) => {
     await enforceLimits([
       { key: `export:${context.user.id}`, max: 10, windowSeconds: 3600 },
@@ -133,12 +133,12 @@ export const exportMyDataFn = createServerFn({ method: "POST" })
 
 export const getErasureStateFn = createServerFn({ method: "GET" })
   .middleware([memberGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(({ context }) => getErasureState(context.user.id));
 
 export const requestErasureFn = createServerFn({ method: "POST" })
   .middleware([memberGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(async ({ context }) => {
     const state = await requestErasure(context.user.id);
     runInBackground(triggerDrain());
@@ -147,5 +147,5 @@ export const requestErasureFn = createServerFn({ method: "POST" })
 
 export const cancelErasureFn = createServerFn({ method: "POST" })
   .middleware([memberGuard])
-  .inputValidator(z.void())
+  .validator(z.void())
   .handler(({ context }) => attempt(() => cancelErasure(context.user.id)));

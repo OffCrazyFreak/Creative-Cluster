@@ -82,10 +82,10 @@ export function checkServerFn(
   if (guard) problems.push(guard);
 
   const names = steps.map((step) => step.name);
-  const validator = names.indexOf("inputValidator");
+  const validator = names.indexOf("validator");
   const handler = names.indexOf("handler");
   if (validator === -1 || (handler !== -1 && validator > handler)) {
-    problems.push("missing .inputValidator(...) before .handler(...)");
+    problems.push("missing .validator(...) before .handler(...)");
   }
   return problems;
 }

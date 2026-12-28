@@ -21,48 +21,48 @@ import { transferOwner } from "./transfer-owner.server";
 
 export const listAdminEntriesFn = createServerFn({ method: "GET" })
   .middleware([adminGuard])
-  .inputValidator(adminEntriesSearchSchema)
+  .validator(adminEntriesSearchSchema)
   .handler(({ data }) => listAdminEntries(data));
 
 export const getAdminEntryDetailFn = createServerFn({ method: "GET" })
   .middleware([adminGuard])
-  .inputValidator(entryIdSchema)
+  .validator(entryIdSchema)
   .handler(({ data }) => getAdminEntryDetail(data.id));
 
 export const searchUsersFn = createServerFn({ method: "GET" })
   .middleware([adminGuard])
-  .inputValidator(searchSchema)
+  .validator(searchSchema)
   .handler(({ data }) => searchUsers(data.q));
 
 export const searchRealEntriesFn = createServerFn({ method: "GET" })
   .middleware([adminGuard])
-  .inputValidator(searchSchema)
+  .validator(searchSchema)
   .handler(({ data }) => searchRealEntries(data.q));
 
 export const transferOwnerFn = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(transferOwnerSchema)
+  .validator(transferOwnerSchema)
   .handler(({ data, context }) =>
     transferOwner(data.id, data.userId, context.user.id),
   );
 
 export const mergePartnerFn = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(mergeSchema)
+  .validator(mergeSchema)
   .handler(({ data, context }) =>
     mergePartner(data.stubId, data.targetId, context.user.id),
   );
 
 export const movePinFn = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(movePinSchema)
+  .validator(movePinSchema)
   .handler(({ data, context }) =>
     movePin(data.id, { lat: data.lat, lng: data.lng }, context.user.id),
   );
 
 export const changeSlugFn = createServerFn({ method: "POST" })
   .middleware([adminGuard])
-  .inputValidator(changeSlugSchema)
+  .validator(changeSlugSchema)
   .handler(({ data, context }) =>
     changeSlug(data.id, data.slug, context.user.id),
   );
