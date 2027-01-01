@@ -44,7 +44,7 @@
     "@fontsource-variable/geist": "^5.3.0",
     "@marsidev/react-turnstile": "^1.6.3",
     "@neondatabase/serverless": "1.2.1",
-    "@netlify/functions": "^6.1.1",
+    "@netlify/functions": "^7.1.1",
     "@react-email/components": "^1.0.12",
     "@react-email/render": "^2.3.1",
     "@sentry/tanstackstart-react": "11.17.0",
