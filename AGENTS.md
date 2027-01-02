@@ -173,7 +173,7 @@ Notes:
 
 ### Merging
 
-- Merge once CI is green and review is settled, as the orchestrating session; a delegate reports instead of merging.
+- Merge once the whole task or thread is done, CI is green and review is settled, as the orchestrating session; until then, add later fixes for the area to its open PR instead of opening another; a delegate reports instead of merging.
 - Before any merge, settle every PR comment and `pulls/N/reviews` body, bots included, with the smallest fix for its cause and the same mistake elsewhere, or reply why not, then resolve it.
 - When a PR turns up issues outside its task, keep it open and ask me in a card whether to fix them in it, open an issue, or leave them, before merging.
 
